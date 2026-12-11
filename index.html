@@ -35,6 +35,13 @@ footer .name2{color:#fff;font-weight:700;font-size:1.1rem}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.shot{height:480px}header{padding-top:40px}}
+/* Snow point: custom scrollbar + smooth scroll (hub header is not sticky) */
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#e5232d #0d0d0f}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0d0d0f}
+::-webkit-scrollbar-thumb{background:#e5232d;border-radius:99px;border:2px solid #0d0d0f}
+::-webkit-scrollbar-thumb:hover{background:#b3121a;border-width:1px}
+::-webkit-scrollbar:hover{width:14px}
 </style>
 </head>
 <body>
@@ -54,7 +61,7 @@ footer .name2{color:#fff;font-weight:700;font-size:1.1rem}
 <footer>
 <p class="name2">Haji Rozi Jan Foundation, Rehabilitation Centre</p>
 <p>Say No to Drugs. Love Life.</p>
-<p style="margin-top:14px;font-size:.9rem">Crafted by ABIZ Global Services</p>
+<p style="margin-top:14px;font-size:.9rem">Crafted by <a href="https://abizglobalservices.com" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:none">ABIZ Global Services</a></p>
 </footer>
 </body>
 </html>
