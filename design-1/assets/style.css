@@ -1,0 +1,431 @@
+:root{
+  --red:#d8232a; --red-dark:#b3121a; --ink:#17202b; --black:#1d1d1f;
+  --cream:#faf3e7; --cream2:#f7efe0; --off:#fdfaf6; --grey:#5b6572;
+  --shadow:0 18px 45px rgba(23,32,43,.12); --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.18;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 30px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(216,35,42,.28)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--ink)}
+.btn-dark:hover{background:#000}
+.btn-outline-red{background:#fff;color:var(--red);border-color:var(--red)}
+.btn-outline-red:hover{background:var(--red);color:#fff}
+.btn-outline-green{background:#fff;color:var(--red);border-color:#25a55f}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 18px rgba(23,32,43,.08)}
+.header-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto;min-height:44px}
+.brand img{width:66px;height:66px;object-fit:contain}
+.brand-name{font-weight:700;font-size:1.06rem;line-height:1.25;letter-spacing:.2px}
+.brand-sub{font-size:.86rem;color:var(--grey);line-height:1.3}
+nav.main{display:flex;align-items:center;gap:6px}
+nav.main a{padding:12px 16px;font-weight:500;border-bottom:3px solid transparent;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,border-color .2s}
+nav.main a:hover{color:var(--red)}
+nav.main a.active{color:var(--red);font-weight:600;border-bottom-color:var(--red)}
+.header-call{margin-left:14px;padding:10px 26px;min-height:48px}
+.burger{display:none;width:48px;height:48px;border:0;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger span{display:block;width:26px;height:3px;border-radius:3px;background:var(--ink);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.drawer{display:none;background:#fff;border-top:1px solid #f0e7da;padding:10px 4% 20px}
+.drawer.open{display:block;animation:slideDown .35s ease both}
+.drawer a{display:flex;align-items:center;min-height:52px;padding:10px 8px;font-weight:600;border-bottom:1px solid #f5eee3}
+.drawer a.active{color:var(--red)}
+.drawer .btn{width:100%;margin-top:14px}
+
+/* animations, never reduced-motion gated, content visible without JS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(-1.2deg)}}
+@keyframes wingSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.4deg)}}
+.anim{animation:fadeUp .9s cubic-bezier(.22,.8,.32,1) both}
+.anim-d1{animation-delay:.12s}.anim-d2{animation-delay:.24s}.anim-d3{animation-delay:.36s}
+.reveal{animation:fadeUp .9s cubic-bezier(.22,.8,.32,1) both}
+
+/* hero home */
+.hero{position:relative;background:linear-gradient(105deg,#fff 30%,#fdf3ee 72%,#fbe9e7);overflow:hidden}
+.hero-wing{position:absolute;left:-150px;top:6px;width:380px;height:660px;color:#f2a0a4;opacity:.85;animation:wingSway 7s ease-in-out infinite;transform-origin:bottom left;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:74px 0 84px}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.1rem);margin-bottom:22px}
+.hero h1 .red{color:var(--red)}
+.hero p{font-size:1.13rem;max-width:520px;margin-bottom:34px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.hero-img{border-radius:22px;box-shadow:var(--shadow);width:100%;height:560px;object-fit:cover;animation:fadeIn 1.2s ease both}
+
+/* sections */
+section{padding:78px 0}
+.sec-title{font-size:clamp(2rem,3.6vw,2.7rem);margin-bottom:16px}
+.red-rule{width:64px;height:4px;background:var(--red);border-radius:4px;margin:14px 0 26px}
+.center{text-align:center}
+.center .red-rule{margin-left:auto;margin-right:auto}
+.about-home{display:grid;grid-template-columns:1.5fr .6fr;gap:50px;align-items:center}
+.about-home p{font-size:1.12rem;max-width:760px}
+.hands{width:230px;margin:0 auto;animation:floaty 6s ease-in-out infinite}
+.branches-sec{background:#f8f6f1}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:44px}
+.branch-card{background:#fff;border-top:7px solid var(--red);border-radius:14px;box-shadow:0 14px 36px rgba(23,32,43,.10);padding:36px 40px;transition:transform .3s,box-shadow .3s;display:block}
+.branch-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(23,32,43,.16)}
+.branch-card h3{color:var(--red);font-size:1.55rem;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pin{width:26px;height:26px;color:var(--red);flex:none}
+.branch-card p{font-size:1.05rem}
+.talk{background:#fff;text-align:center}
+.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:40px auto 0}
+.num-chip{display:flex;align-items:center;justify-content:center;gap:12px;background:#faf7f1;border-radius:12px;padding:16px 10px;font-weight:600;font-size:1.14rem;min-height:56px;transition:.25s}
+.num-chip:hover{background:#fdecec;color:var(--red);transform:translateY(-3px)}
+.num-chip svg{width:21px;height:21px;color:var(--red)}
+
+/* footer variants */
+footer{color:#fff}
+.footer-dark{background:var(--black);border-top:5px solid var(--red);padding:44px 0 34px}
+.footer-in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.footer-in img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.footer-name{font-size:1.15rem;font-weight:600}
+.footer-sub{color:#c9cdd3}
+.footer-right{margin-left:auto;text-align:right}
+.footer-slogan{font-weight:600;font-size:1.05rem}
+.credit{color:#aeb4bc;font-size:.88rem;margin-top:8px}
+.footer-light{background:#fff;color:var(--ink);border-top:1px solid #e8e2d6;padding:40px 0 32px}
+.footer-light .footer-slogan{color:var(--red);font-size:1.5rem;font-weight:700;line-height:1.35}
+.footer-light .credit{color:var(--grey)}
+
+/* page title bands */
+.title-band{position:relative;overflow:hidden;text-align:center;padding:64px 0}
+.title-band h1{font-size:clamp(2.6rem,6vw,4.4rem);position:relative;z-index:2}
+.band-sky{background:linear-gradient(180deg,#bcd9e8 0%,#f6ddae 55%,#f9c784 100%)}
+.band-sky::after{content:"";position:absolute;left:50%;bottom:-90px;width:240px;height:240px;transform:translateX(-50%);background:radial-gradient(circle,#fff8e6 0%,rgba(255,240,200,.0) 70%);border-radius:50%}
+.band-wings{display:flex;align-items:center;justify-content:center;gap:26px;position:relative;z-index:2}
+.band-wings svg{width:110px;height:150px;color:var(--red);animation:wingSway 6s ease-in-out infinite}
+.band-wings .flip{transform:scaleX(-1)}
+.band-cream{background:var(--cream)}
+.band-cream .side-wing{position:absolute;bottom:-12px;height:215px;width:300px;color:var(--red);pointer-events:none}
+.side-wing.left{left:-90px}.side-wing.right{right:-90px;transform:scaleX(-1)}
+.band-branches{background:#fff}
+.band-branches .hero-wing{left:auto;right:-70px;top:-16px;width:460px;height:360px;color:#f4b3b6}
+.band-branches h1{text-align:left;position:relative;z-index:2}
+
+/* about page */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-grid h2{font-size:clamp(2.4rem,4.6vw,3.7rem);margin-bottom:24px}
+.about-grid p{font-size:1.1rem;margin-bottom:20px}
+.about-grid .institution{font-style:italic;font-size:1.14rem}
+.about-img{border-radius:20px;box-shadow:var(--shadow);width:100%;height:520px;object-fit:cover}
+.big-slogan{text-align:center;padding:30px 0 10px;position:relative}
+.big-slogan h2{font-size:clamp(2.4rem,6.4vw,4.8rem);text-transform:uppercase;letter-spacing:.5px}
+.big-slogan .red{color:var(--red)}
+.city-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:820px;margin:44px auto 0}
+.city-card{background:#fff;border-radius:16px;box-shadow:0 14px 38px rgba(23,32,43,.11);padding:38px 30px;text-align:center;transition:transform .3s,box-shadow .3s;display:block}
+.city-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(23,32,43,.17)}
+.city-card img{width:150px;height:118px;object-fit:contain;margin:0 auto 18px}
+.city-card h3{font-size:1.5rem;margin-bottom:20px}
+.cta-band{background:linear-gradient(180deg,#fbf4e4,#f7ecd4);text-align:center}
+.cta-band h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:32px}
+.cta-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.cta-btns .btn{min-width:240px;padding:16px 34px;font-size:1.08rem}
+
+/* branches page */
+.branches-cream{background:var(--cream)}
+.branch-big-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.branch-big{background:#fff;border-top:10px solid var(--red);border-radius:16px;box-shadow:0 16px 40px rgba(23,32,43,.10);padding:48px 44px;text-align:center;transition:transform .3s}
+.branch-big:hover{transform:translateY(-6px)}
+.branch-big h2{color:var(--red);font-size:2.2rem;margin-bottom:20px}
+.branch-big .pin{width:38px;height:38px;margin:0 auto 20px}
+.branch-big p{font-size:1.16rem;margin-bottom:32px}
+.talk-card{background:var(--cream2);border-radius:22px;padding:56px 40px;text-align:center}
+.talk-card h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-bottom:38px}
+.talk-nums{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;max-width:820px;margin:0 auto}
+.talk-nums a{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:600;min-height:52px;transition:.25s}
+.talk-nums a:hover{color:var(--red);transform:translateY(-3px)}
+.talk-nums svg{width:30px;height:30px;color:var(--red);flex:none}
+
+/* contact page */
+.contact-nums{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1020px;margin:48px auto 0}
+.contact-card{background:#fff;border:1px solid #eee5d8;border-radius:16px;box-shadow:0 12px 32px rgba(23,32,43,.08);padding:30px 34px;transition:transform .3s}
+.contact-card:hover{transform:translateY(-5px)}
+.contact-card .num{display:flex;align-items:center;gap:16px;font-size:clamp(1.5rem,3vw,2.05rem);font-weight:700;margin-bottom:22px}
+.contact-card .num svg{width:34px;height:34px}
+.contact-actions{display:flex;gap:14px}
+.contact-actions .btn{flex:1;padding:12px 10px}
+.contact-lower{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-grid h2{font-size:2.1rem;margin-bottom:34px}
+.branch-line{display:flex;gap:16px;margin-bottom:36px}
+.branch-line .pin{width:32px;height:32px;margin-top:4px}
+.branch-line h3{font-size:1.3rem;margin-bottom:6px}
+.form-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:40px 42px}
+.form-card h2{margin-bottom:28px}
+.form-card label{display:block;font-weight:600;margin-bottom:8px}
+.form-card input,.form-card textarea{width:100%;border:1.5px solid #d9d2c6;border-radius:10px;padding:14px 16px;font:inherit;margin-bottom:20px;background:#fff;min-height:52px}
+.form-card textarea{min-height:130px;resize:vertical}
+.form-card input:focus,.form-card textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.form-card .btn{width:100%;padding:16px;font-size:1.05rem}
+.form-note{display:none;margin-top:16px;background:#eaf7ee;border:1px solid #bfe6cb;color:#146c2e;border-radius:10px;padding:13px 16px;font-weight:500}
+.form-note.show{display:block;animation:fadeUp .5s ease both}
+.slogan-card-sec{background:linear-gradient(180deg,var(--red) 0 46%,var(--black) 46% 100%);padding:0}
+.slogan-card{position:relative;background:#fff;border:6px solid var(--red);border-radius:18px;text-align:center;padding:52px 30px;overflow:hidden;transform:translateY(46px);box-shadow:var(--shadow)}
+.slogan-card h2{font-size:clamp(2rem,5vw,3.6rem);position:relative;z-index:2}
+.slogan-card .red{color:var(--red)}
+.slogan-card .bg-wings{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:120px;color:#f6c3c6;opacity:.75;pointer-events:none}
+.slogan-card .bg-wings svg{width:230px;height:200px}
+.contact-footer{background:var(--black);text-align:center;padding:96px 0 38px;color:#fff}
+.contact-footer .footer-name{font-size:1.3rem}
+.contact-footer .footer-slogan{margin-top:8px}
+.contact-footer .credit{margin-top:14px}
+
+@media(max-width:1020px){
+  nav.main,.header-call{display:none}
+  .burger{display:flex}
+  .hero-in{grid-template-columns:1fr;gap:42px;padding:54px 0 64px}
+  .hero-img{height:420px}
+  .hero-wing{width:260px;height:470px;left:-145px;opacity:.5}
+  .band-branches .hero-wing{width:300px;height:240px;right:-90px;top:-50px;opacity:.55}
+  .about-home,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .about-img{height:420px}
+}
+@media(max-width:680px){
+  section{padding:56px 0}
+  .brand img{width:52px;height:52px}
+  .brand-name{font-size:.92rem}
+  .brand-sub{font-size:.76rem}
+  .branch-grid,.city-grid,.branch-big-grid,.contact-nums,.num-grid,.talk-nums{grid-template-columns:1fr}
+  .hero-btns .btn,.cta-btns .btn{flex:1 1 100%}
+  .hero-img{height:330px}
+  .about-img{height:340px}
+  .branch-card,.branch-big,.form-card{padding:30px 24px}
+  .talk-card{padding:42px 22px}
+  .footer-in{justify-content:center;text-align:center}
+  .footer-right{margin:0;text-align:center;width:100%}
+  .footer-light .footer-slogan{font-size:1.25rem}
+  .band-wings svg{width:62px}
+  .band-cream .side-wing{width:170px;opacity:.5}
+  .side-wing.left{left:-80px}.side-wing.right{right:-80px}
+  .contact-actions{flex-direction:row}
+  .slogan-card{padding:40px 18px}
+}
+
+/* ===== Match round 2 scale-up: sample scale and proportion ===== */
+html{font-size:18px}
+.wrap{width:min(1340px,94%)}
+.btn{min-height:62px;padding:16px 42px;font-size:1.13rem}
+.btn svg{width:23px;height:23px}
+.header-in{padding:14px 0;gap:24px}
+.brand{gap:18px}
+.brand img{width:94px;height:94px}
+.brand-name{font-size:1.38rem}
+.brand-sub{font-size:1.06rem}
+nav.main a{padding:14px 20px;font-size:1.13rem}
+.header-call{padding:14px 36px;min-height:58px}
+.hero-wing{left:-195px;width:490px;height:840px}
+.hero-in{gap:72px;padding:108px 0 118px}
+.hero h1{font-size:clamp(3.4rem,6vw,5.5rem);margin-bottom:30px}
+.hero p{font-size:1.36rem;max-width:630px;margin-bottom:44px;line-height:1.65}
+.hero-btns{gap:20px}
+.hero-img{height:705px;border-radius:26px}
+section{padding:114px 0}
+.sec-title{font-size:clamp(2.6rem,4.4vw,3.7rem);margin-bottom:20px}
+.red-rule{width:84px;height:5px;margin:18px 0 34px}
+.about-home{gap:70px}
+.about-home p{font-size:1.34rem;max-width:860px;line-height:1.7}
+.hands{width:330px}
+.branch-grid{gap:46px;margin-top:60px}
+.branch-card{border-top-width:9px;padding:54px 56px;border-radius:18px}
+.branch-card h3{font-size:2.05rem;gap:16px;margin-bottom:20px}
+.pin{width:35px;height:35px}
+.branch-card p{font-size:1.27rem;line-height:1.65}
+.num-grid{gap:24px;max-width:840px;margin-top:54px}
+.num-chip{gap:16px;padding:23px 14px;font-size:1.48rem;min-height:76px;border-radius:16px}
+.num-chip svg{width:27px;height:27px}
+.footer-dark{padding:66px 0 50px}
+.footer-in{gap:30px}
+.footer-in img{width:98px;height:98px}
+.footer-name{font-size:1.48rem}
+.footer-sub{font-size:1.16rem}
+.footer-slogan{font-size:1.36rem}
+.credit{font-size:1rem;margin-top:12px}
+.footer-light{padding:62px 0 50px}
+.footer-light .footer-name{font-size:1.62rem;line-height:1.4}
+.footer-light .footer-slogan{font-size:2.15rem}
+.title-band{padding:100px 0}
+.title-band h1{font-size:clamp(3.4rem,7vw,5.7rem)}
+.band-wings{gap:38px}
+.band-wings svg{width:155px;height:205px}
+.band-cream .side-wing{height:305px;width:430px}
+.side-wing.left{left:-130px}.side-wing.right{right:-130px}
+.band-branches{padding:104px 0 118px}
+.band-branches h1{font-size:clamp(4rem,8vw,7.1rem);letter-spacing:-.5px}
+.band-branches .hero-wing{right:-55px;top:-34px;width:690px;height:530px;color:#f2a7ab;opacity:.95}
+.about-grid{gap:78px}
+.about-grid h2{font-size:clamp(3rem,5.4vw,4.7rem);margin-bottom:32px}
+.about-grid p{font-size:1.33rem;margin-bottom:27px;line-height:1.7}
+.about-grid .institution{font-size:1.42rem}
+.about-img{height:650px;border-radius:24px}
+.big-slogan{padding:66px 0 26px}
+.big-slogan h2{font-size:clamp(3.2rem,8vw,6.5rem)}
+.city-grid{gap:46px;max-width:1040px;margin-top:60px}
+.city-card{padding:58px 42px;border-radius:20px}
+.city-card img{width:215px;height:168px;margin-bottom:26px}
+.city-card h3{font-size:2.05rem;margin-bottom:28px}
+.cta-band h2{font-size:clamp(2.6rem,5vw,3.9rem);margin-bottom:44px}
+.cta-btns{gap:24px}
+.cta-btns .btn{min-width:305px;padding:20px 46px;font-size:1.26rem}
+.branch-big-grid{gap:56px}
+.branch-big{border-top-width:13px;padding:74px 62px;border-radius:20px}
+.branch-big h2{font-size:3.05rem;margin-bottom:28px}
+.branch-big .pin{width:54px;height:54px;margin-bottom:28px}
+.branch-big p{font-size:1.42rem;line-height:1.65;margin-bottom:44px}
+.branch-big .btn{padding:18px 50px;font-size:1.22rem}
+.talk-card{padding:86px 58px;border-radius:28px}
+.talk-card h2{font-size:clamp(3rem,5.6vw,4.5rem);margin-bottom:52px}
+.talk-nums{gap:38px 48px;max-width:990px}
+.talk-nums a{gap:18px;font-size:clamp(1.6rem,3.2vw,2.35rem);min-height:64px}
+.talk-nums svg{width:39px;height:39px}
+.contact-nums{gap:42px;max-width:1190px;margin-top:64px}
+.contact-card{padding:46px 50px;border-radius:20px}
+.contact-card .num{gap:20px;font-size:clamp(1.9rem,3.6vw,2.65rem);margin-bottom:30px}
+.contact-card .num svg{width:45px;height:45px}
+.contact-actions{gap:18px}
+.contact-actions .btn{padding:17px 12px;font-size:1.16rem;min-height:64px}
+.contact-grid{gap:84px}
+.contact-grid h2{font-size:2.85rem;margin-bottom:46px}
+.branch-line{gap:22px;margin-bottom:50px}
+.branch-line .pin{width:43px;height:43px}
+.branch-line h3{font-size:1.68rem;margin-bottom:9px}
+.branch-line p{font-size:1.26rem;line-height:1.65}
+.form-card{padding:58px 60px;border-radius:22px}
+.form-card h2{margin-bottom:38px}
+.form-card label{font-size:1.16rem;margin-bottom:11px}
+.form-card input,.form-card textarea{padding:19px 21px;font-size:1.16rem;margin-bottom:27px;min-height:66px;border-radius:13px}
+.form-card textarea{min-height:176px}
+.form-card .btn{padding:21px;font-size:1.22rem}
+.slogan-card{border-width:8px;padding:80px 40px;border-radius:22px}
+.slogan-card h2{font-size:clamp(2.8rem,6.4vw,4.9rem)}
+.slogan-card .bg-wings svg{width:300px;height:260px}
+.contact-footer{padding:138px 0 56px}
+.contact-footer .footer-name{font-size:1.72rem}
+.contact-footer .footer-slogan{font-size:1.36rem;margin-top:12px}
+.contact-footer .credit{margin-top:20px}
+
+@media(max-width:1020px){
+  .hero-in{gap:54px;padding:78px 0 88px}
+  .hero-img{height:540px}
+  .hero-wing{width:340px;height:600px;left:-190px;opacity:.55}
+  .band-branches .hero-wing{width:430px;height:340px;right:-120px;top:-70px;opacity:.6}
+  .about-img{height:520px}
+  .hands{width:270px}
+}
+@media(max-width:680px){
+  section{padding:78px 0}
+  .header-in{padding:10px 0}
+  .brand img{width:66px;height:66px}
+  .brand-name{font-size:1.06rem}
+  .brand-sub{font-size:.9rem}
+  .btn{min-height:58px;padding:15px 30px;font-size:1.08rem}
+  .hero-in{padding:62px 0 72px;gap:44px}
+  .hero h1{font-size:clamp(2.9rem,13vw,3.6rem)}
+  .hero p{font-size:1.2rem;margin-bottom:36px}
+  .hero-img{height:415px}
+  .sec-title{font-size:clamp(2.3rem,10vw,2.9rem)}
+  .about-home p{font-size:1.2rem}
+  .hands{width:245px}
+  .branch-card,.branch-big,.form-card{padding:42px 30px}
+  .branch-card h3{font-size:1.75rem}
+  .branch-big h2{font-size:2.5rem}
+  .branch-big p{font-size:1.28rem}
+  .talk-card{padding:58px 26px}
+  .talk-card h2{font-size:clamp(2.5rem,11vw,3.2rem)}
+  .talk-nums a{font-size:1.72rem}
+  .num-chip{font-size:1.34rem;min-height:68px}
+  .title-band{padding:72px 0}
+  .title-band h1{font-size:clamp(2.9rem,13vw,3.8rem)}
+  .band-branches{padding:76px 0 88px}
+  .band-branches h1{font-size:clamp(3.3rem,15vw,4.4rem)}
+  .band-wings svg{width:86px;height:118px}
+  .band-cream .side-wing{width:230px;height:170px;opacity:.55}
+  .side-wing.left{left:-105px}.side-wing.right{right:-105px}
+  .about-grid h2{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .about-grid p{font-size:1.2rem}
+  .about-img{height:430px}
+  .big-slogan h2{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .city-card{padding:46px 30px}
+  .city-card img{width:180px;height:140px}
+  .city-card h3{font-size:1.8rem}
+  .cta-btns .btn{min-width:0;padding:18px 30px;font-size:1.16rem}
+  .contact-card{padding:36px 28px}
+  .contact-card .num{font-size:1.72rem}
+  .contact-card .num svg{width:36px;height:36px}
+  .contact-actions .btn{padding:15px 8px;font-size:1.05rem}
+  .contact-grid h2{font-size:2.35rem}
+  .form-card input,.form-card textarea{min-height:60px}
+  .slogan-card{padding:56px 22px}
+  .slogan-card h2{font-size:clamp(2.3rem,11vw,3.1rem)}
+  .footer-in img{width:80px;height:80px}
+  .footer-name{font-size:1.28rem}
+  .footer-light .footer-name{font-size:1.35rem}
+  .footer-light .footer-slogan{font-size:1.7rem}
+  .contact-footer{padding:118px 0 48px}
+}
+
+/* Match round 2b: branches/contact/header final scale */
+.brand img{width:112px;height:112px}
+.brand-name{font-size:1.55rem}
+.brand-sub{font-size:1.18rem}
+nav.main a{font-size:1.22rem;padding:16px 22px}
+.hero-in{grid-template-columns:1.12fr .88fr}
+.hero h1{font-size:clamp(3.4rem,5.6vw,5.15rem)}
+.band-branches h1{font-size:clamp(4.4rem,8.6vw,7.9rem)}
+.band-branches .hero-wing{width:780px;height:600px;right:-70px;top:-60px}
+.branch-big{padding:88px 66px;min-height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.branch-big h2{font-size:3.7rem}
+.branch-big .pin{width:62px;height:62px}
+.branch-big p{font-size:1.68rem;max-width:460px}
+.branch-big .btn{padding:21px 58px;font-size:1.34rem;min-height:70px}
+.talk-card{padding:96px 60px}
+.talk-card h2{font-size:clamp(3.3rem,6vw,4.9rem)}
+.talk-nums{max-width:1080px}
+.talk-nums a{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.talk-nums svg{width:44px;height:44px}
+.contact-card{padding:54px 56px}
+.contact-card .num{font-size:clamp(2.1rem,4vw,3.05rem)}
+.contact-actions .btn{min-height:70px;font-size:1.26rem}
+.branch-card{padding:60px 60px;min-height:300px}
+.branch-card h3{font-size:2.3rem}
+.branch-card p{font-size:1.38rem}
+.num-chip{font-size:1.62rem;min-height:84px}
+.city-card{min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+@media(max-width:680px){
+  .brand img{width:74px;height:74px}
+  .brand-name{font-size:1.14rem}
+  .band-branches h1{font-size:clamp(3.6rem,16vw,4.8rem)}
+  .branch-big{min-height:0;padding:52px 32px}
+  .branch-big h2{font-size:2.9rem}
+  .branch-big p{font-size:1.42rem}
+  .talk-nums a{font-size:1.95rem}
+  .contact-card{padding:42px 30px}
+  .contact-card .num{font-size:1.95rem}
+  .city-card{min-height:0}
+  .branch-card{min-height:0;padding:44px 32px}
+}
+
+@media(max-width:1020px){.hero-in{grid-template-columns:1fr}.hero-btns .btn{flex:1 1 auto}}
+
+/* Match round 3: branches title scaled strongly like sample, wing clear on right */
+.band-branches{padding:110px 0 96px}
+.band-branches .wrap{width:min(1340px,94%)}
+.band-branches h1{font-size:clamp(4.6rem,11.6vw,11rem);line-height:1.02;letter-spacing:-.02em;white-space:nowrap;text-align:left}
+.band-branches .hero-wing{width:700px;height:540px;right:-190px;top:-46px}
+@media(max-width:680px){
+  .band-branches{padding:64px 0 56px}
+  .band-branches h1{font-size:clamp(2.9rem,13.4vw,4.6rem)}
+  .band-branches .hero-wing{width:380px;height:300px;right:-170px;top:-30px;opacity:.55}
+}
